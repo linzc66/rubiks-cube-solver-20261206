@@ -7,7 +7,7 @@
 // Method: Herbert Kociemba's two-phase algorithm as the kit's engine implements
 // it (./twophase.mjs + ./cube.mjs, MIT, see NOTICE). The engine on its own,
 // first solution of at most 22 moves, is the house baseline (practice score
-// about 565,000). This driver beats it by searching longer and from more angles,
+// 585,405). This driver beats it by searching longer and from more angles,
 // and keeps the shortest solution that replays to a solved cube:
 //
 //   1. a guaranteed fallback: the first solution of at most 22 moves;
@@ -28,7 +28,7 @@
 //
 // Practice set (this kit's): 705,768 points, all 10 cubes answered
 // (lengths 19, 20, 19, 19, 19, 19, 20, 19, 20, 16; mean 19.0), about 13 s
-// locally. The house baseline scores about 565,000 on the same set.
+// locally. The house baseline scores 585,405 on the same set.
 
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
