@@ -27,7 +27,7 @@
 // move string) rather than failing the whole run.
 //
 // Practice set (this kit's): 705,768 points, all 10 cubes answered
-// (lengths 19, 20, 19, 19, 19, 19, 20, 19, 20, 16; mean 19.0), about 13 s
+// (lengths 19, 20, 19, 19, 19, 19, 20, 19, 20, 16; mean 19.0), about 17 s
 // locally. The house baseline scores 585,405 on the same set.
 
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';

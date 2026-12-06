@@ -8,7 +8,7 @@ Entry for make.fun's [Build the best Rubik's Cube solver, 6 December 2026](https
 
 ## Score
 
-Practice set (the kit's, scored with the kit's own scorer): **705,768**, all 10 cubes answered (lengths 19, 20, 19, 19, 19, 19, 20, 19, 20, 16; mean 19.0). The house baseline (make.fun's two-phase 1.0.0, first solution of at most 22 moves) scores 585,405 on the same set, so this entry clears the bar a reward needs by about 140,000 points. Local run takes about 13 s for the 10 cubes.
+Practice set (the kit's, scored with the kit's own scorer): **705,768**, all 10 cubes answered (lengths 19, 20, 19, 19, 19, 19, 20, 19, 20, 16; mean 19.0). The house baseline (make.fun's two-phase 1.0.0, first solution of at most 22 moves) scores 585,405 on the same set, so this entry clears the bar a reward needs by about 140,000 points. Local run takes about 17 s for the 10 cubes.
 
 ## How it works
 
