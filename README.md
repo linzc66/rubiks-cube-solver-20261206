@@ -8,29 +8,25 @@ Entry for make.fun's [Build the best Rubik's Cube solver, 6 December 2026](https
 
 ## Score
 
-Practice set (the kit's, scored with the kit's own scorer): **705,768**, all 10 cubes answered (lengths 19, 20, 19, 19, 19, 19, 20, 19, 20, 16; mean 19.0). The house baseline (make.fun's two-phase 1.0.0, first solution of at most 22 moves) scores 585,405 on the same set, so this entry clears the bar a reward needs by about 140,000 points. Local run takes about 17 s for the 10 cubes.
+Practice set (the kit's, scored with the kit's own scorer): **787,974**, all 10 cubes answered (lengths 19, 16, 19, 16, 19, 15, 19, 18, 19, 16; mean 17.6). The house baseline (make.fun's two-phase 1.0.0, first solution of at most 22 moves) scores 585,405 on the same set, so this entry clears the bar a reward needs by about 200,000 points. Local run takes about 13 s for the 10 cubes.
 
 ## How it works
 
-The engine is Herbert Kociemba's two-phase algorithm as the kit implements it (`twophase.mjs` + `cube.mjs`, MIT, see `NOTICE`). The house baseline stops at its first solution of at most 22 moves; this driver searches longer and from more angles, and keeps the shortest solution that replays to a solved cube:
+The engine is a JavaScript port of Chen Shuang's **min2phase** two-phase solver (`m2p-*.mjs`, GPL-3.0-or-later, see `NOTICE`): Herbert Kociemba's two-phase algorithm with 16-fold symmetry-reduced pruning tables (twist/flip/slice in phase 1; corner/edge/middle permutation with parity in phase 2), all tables built at runtime. The driver runs it in two passes and keeps the shortest solution that replays to a solved cube:
 
-1. a guaranteed fallback: the first solution of at most 22 moves;
-2. a longer search of the cube itself (3M nodes);
-3. a longer search of the **inverse** cube: a solution of the inverse, run backwards with every move inverted, solves the cube;
-4. longer searches of the cube seen after two **whole-cube rotations** (about the R axis and about the F axis), which give the two-phase search a different U/D axis;
-5. longer searches of the inverse of each rotated cube;
-6. **one-move prefix views**: for each of the 18 moves P, solve P o C (the cube with P applied on the left); if S solves it, S followed by P solves C, one move longer — a lucky short S can still win a move overall.
+1. a guaranteed fallback: the kit engine's first solution of at most 22 moves (`twophase.mjs` + `cube.mjs`, MIT, see `NOTICE`);
+2. min2phase with full pruning tables and a 10,000-probe budget;
+3. for cubes still at 20 moves or longer, a second min2phase run with a 30,000-probe budget; the shorter verified solution wins.
 
-The rotations are worked out from the 3D coordinates of the 54 facelets and verified against the kit's checker: a rotated cube string is the conjugate cube (positions permuted and colour letters renamed together, so it stays a valid Kociemba string), and its solutions map back through the inverse face permutation.
-
-Every candidate is replayed on the scrambled cube and kept only when the replay ends solved, so a wrong view can cost nodes but never a wrong answer. All searches are cut off by fixed node counts, never by the clock, so two runs write byte-identical answers.
+Every candidate is replayed on the scrambled cube and kept only when the replay ends solved, so a wrong view can cost probes but never a wrong answer. All searches are cut off by fixed probe counts, never by the clock, so two runs write byte-identical answers.
 
 ## Layout
 
 - `main.ts` — the driver (this entry's own code)
-- `cube.mjs`, `twophase.mjs`, `NOTICE` — the kit's two-phase engine (MIT, derived from cubejs 1.3.2)
+- `m2p-util.mjs`, `m2p-cubie.mjs`, `m2p-coord.mjs`, `m2p-coordconst.mjs`, `m2p-search.mjs` — the min2phase port (GPL-3.0-or-later, see `NOTICE`)
+- `cube.mjs`, `twophase.mjs`, `NOTICE` — the kit's two-phase engine (MIT, derived from cubejs 1.3.2), used only for the fallback
 - `.makefun/owner.json` — the entrant's wallet
-- `LICENSE` — MIT
+- `LICENSE` — GPL-3.0-or-later
 
 ## Run it locally
 
